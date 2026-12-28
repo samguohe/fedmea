@@ -1,0 +1,125 @@
+# Please check "GPU_MAPPING.md" to see how to define the topology
+# You can define a cluster containing multiple GPUs within multiple machines by defining `gpu_mapping.yaml` as follows:
+
+# config_cluster0:
+#     host_name_node0: [num_of_processes_on_GPU0, num_of_processes_on_GPU1, num_of_processes_on_GPU2, num_of_processes_on_GPU3, ..., num_of_processes_on_GPU_n]
+#     host_name_node1: [num_of_processes_on_GPU0, num_of_processes_on_GPU1, num_of_processes_on_GPU2, num_of_processes_on_GPU3, ..., num_of_processes_on_GPU_n]
+#     host_name_node_m: [num_of_processes_on_GPU0, num_of_processes_on_GPU1, num_of_processes_on_GPU2, num_of_processes_on_GPU3, ..., num_of_processes_on_GPU_n]
+
+
+# this is used for 10 clients and 1 server training within a single machine which has 4 GPUs
+#mapping_2:
+#    tesla: [5,1,1, 1,1]
+mapping_2:
+    tesla: [2,0,6,1,2]
+mapping_2_1:
+    tesla: [ 2,0,3,3,3 ]
+mapping_2_21:
+    tesla: [5,4,4,4,4]
+mapping_2_2:
+    kxfbA: [0,0, 0, 4,5]
+mapping_2_20:
+    kxfbA: [5,4, 4, 4,4]
+mapping_2_nlp:
+#    tesla: [0,0,1,5,5]
+    tesla: [5,0,1,1,4]
+#    tesla: [2,5,1,1,2]
+
+mapping_2_nlp_4:
+#    tesla: [0,2,3,3,3]
+    tesla: [1,1,1,1,1]
+# this is used for 10 clients and 1 server training within a single machine which has 4 GPUs
+mapping_171:
+    hrhy-Super-Server: [4, 2,5]
+mapping_171_1:
+    hrhy-Super-Server: [3, 3,5]
+mapping_171_nlp_4:
+    hrhy-Super-Server: [1, 2,2]
+#mapping_171:
+#    hrhy-Super-Server: [5, 0,4]
+
+# this is used for 4 clients and 1 server training within a single machine which has 4 GPUs
+mapping_244_2:
+    kxfbA: [2,2, 2, 2,3]
+mapping_244_1:
+    kxfbA: [2,2, 2, 3,2]
+mapping_244_3:
+    kxfbA: [2,2, 3, 2,2]
+mapping_244_nlp:
+    kxfbA: [3,2, 2, 2,2]
+mapping_234_nlp_4:
+    kxfbA: [1,1,1,1,1]
+mapping_234_nlp_2:
+    kxfbA: [0,0,1,2,0]
+mapping_234_nlp_3:
+    kxfbA: [0,0,0,1,2]
+# this is used for 4 clients and 1 server training within a single machine which has 4 GPUs
+mapping_225_1:
+    kxfbA: [5,0, 6, 0,0]
+mapping_225_2:
+    kxfbA: [0,2, 2, 3,2]
+mapping_225_3:
+    kxfbA: [3,1, 2, 1,2]
+mapping_225:
+    kxfbA: [1,2, 2, 2,2]
+mapping_225_nlp:
+    kxfbA: [2,2, 2, 2,3]
+mapping_225_nlp_1:
+    kxfbA: [2,2, 2, 3,2]
+mapping_225_nlp_2:
+    kxfbA: [2,2, 3, 2,2]
+mapping_225_nlp_3:
+    kxfbA: [0,0,0,1,2]
+# this is used for 10 clients and 1 server training within a single machine which has 4 GPUs
+mapping_31_0:
+    kxfbA: [2,2,2,3]
+mapping_31_1:
+    kxfbA: [4,5,0,0]
+mapping_31_2:
+    kxfbA: [0,0,4,5]
+mapping_31_11:
+    kxfbA: [3,3,3,2]
+
+mapping_config2_11:
+    host1: [3, 3, 3, 2]
+
+# this is used for 10 clients and 1 server training within a single machine which has 8 GPUs
+mapping_config3_11:
+    host1: [2, 2, 2, 1, 1, 1, 1, 1]
+
+# this is used for 4 clients and 1 server training within a single machine which has 8 GPUs, but you hope to skip the GPU device ID.
+mapping_config4_5:
+    host1: [1, 0, 0, 1, 1, 0, 1, 1]
+
+# this is used for 4 clients and 1 server training using 6 machines, each machine has 2 GPUs inside, but you hope to use the second GPU.
+mapping_config5_6:
+    host1: [0, 1]
+    host2: [0, 1]
+    host3: [0, 1]
+    host4: [0, 1]
+    host5: [0, 1]
+# this is used for 4 clients and 1 server training using 2 machines, each machine has 2 GPUs inside, but you hope to use the second GPU.
+mapping_config5_2:
+    gpu-worker2: [1,1]
+    gpu-worker1: [2,1]
+
+# this is used for 10 clients and 1 server training using 4 machines, each machine has 2 GPUs inside, but you hope to use the second GPU.
+mapping_config5_4:
+    gpu-worker2: [1,1]
+    gpu-worker1: [2,1]
+    gpu-worker3: [3,1]
+    gpu-worker4: [1,1]
+
+# for gRPC GPU mapping
+mapping_FedML_gRPC:
+    hostname_node_server: [1]
+    hostname_node_1: [1, 0, 0, 0]
+    hostname_node_2: [1, 0, 0, 0]
+
+# for torch RPC GPU mapping
+mapping_FedML_tRPC:
+    lambda-server1: [0, 0, 0, 0, 2, 2, 1, 1]
+    lambda-server2: [2, 1, 1, 1, 0, 0, 0, 0]
+
+#mapping_FedML_tRPC:
+#    lambda-server1: [0, 0, 0, 0, 3, 3, 3, 2]
