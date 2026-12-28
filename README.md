@@ -8,12 +8,6 @@
 [![Framework](https://img.shields.io/badge/Built%20on-FedML-orange.svg)](https://github.com/FedML-AI/FedML)
 [![License](https://img.shields.io/badge/License-Apache%202.0-yellow.svg)](LICENSE)
 
-**Sanchuan Guo**<sup>1</sup>, **Zongyi Chen**<sup>2</sup>, **Chaozhuo Li**<sup>1,\*</sup>, **Yichi Zhang**<sup>1</sup>, **Xi Zhang**<sup>1</sup>
-
-<sup>1</sup> School of Cyberspace Security, Beijing University of Posts and Telecommunications, Beijing, China<br>
-<sup>2</sup> National Institute for Data Science in Health and Medicine, Xiamen University, Xiamen, China<br>
-<sup>\*</sup> Corresponding author: `lichaozhuo@bupt.edu.cn`
-
 [Overview](#overview) •
 [Results](#results) •
 [Repository Structure](#repository-structure) •
